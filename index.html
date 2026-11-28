@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="How well do you know the Tunisian TV series Nsibti L3ziza? Take the quiz!" />
+  <title>Nsibti L3ziza Quiz</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Layer used by JavaScript for floating / falling emoji animations -->
+  <div id="emoji-layer" class="emoji-layer" aria-hidden="true"></div>
+
+  <main class="app">
+
+    <header class="brand">
+      <div class="brand-tv" aria-hidden="true">📺</div>
+      <h1 class="brand-title">Nsibti L3ziza Quiz</h1>
+      <p class="brand-arabic" lang="ar" dir="rtl">نسيبتي العزيزة</p>
+    </header>
+
+    <!-- ============ 1. WELCOME SCREEN ============ -->
+    <section id="welcome-screen" class="screen card" aria-labelledby="welcome-title">
+      <h2 id="welcome-title" class="screen-title">Welcome!</h2>
+      <p class="subtitle">How well do you know the famous Tunisian TV series?</p>
+
+      <div class="field">
+        <label for="player-name">Your name</label>
+        <input id="player-name" type="text" maxlength="20" autocomplete="off"
+               placeholder="Type your name here" />
+      </div>
+
+      <div class="field">
+        <span id="level-label" class="label">Choose your level</span>
+        <div class="levels" role="radiogroup" aria-labelledby="level-label">
+          <button type="button" class="level-btn" data-level="easy" role="radio" aria-checked="false">
+            <span class="level-icon" aria-hidden="true">🟢</span>
+            <span class="level-name">Easy</span>
+            <span class="level-count">5 questions</span>
+          </button>
+          <button type="button" class="level-btn" data-level="medium" role="radio" aria-checked="false">
+            <span class="level-icon" aria-hidden="true">🟠</span>
+            <span class="level-name">Medium</span>
+            <span class="level-count">10 questions</span>
+          </button>
+          <button type="button" class="level-btn" data-level="hard" role="radio" aria-checked="false">
+            <span class="level-icon" aria-hidden="true">🔴</span>
+            <span class="level-name">Hard</span>
+            <span class="level-count">15 questions</span>
+          </button>
+        </div>
+      </div>
+
+      <p id="welcome-error" class="error" role="alert"></p>
+
+      <button id="start-btn" type="button" class="btn btn-primary">START QUIZ</button>
+    </section>
+
+    <!-- ============ 2. QUIZ SCREEN ============ -->
+    <section id="quiz-screen" class="screen card" aria-label="Quiz" hidden>
+
+      <div class="quiz-top">
+        <span id="player-badge" class="badge"></span>
+        <div id="timer" class="timer" role="timer" aria-label="Time left">
+          <span id="timer-value">10</span>
+        </div>
+      </div>
+
+      <div class="meta-row">
+        <span id="question-counter" class="question-counter">Question 1/5</span>
+      </div>
+
+      <div id="progress" class="progress" role="progressbar" aria-label="Quiz progress"
+           aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <div id="progress-fill" class="progress-fill"></div>
+      </div>
+
+      <div class="time-bar" aria-hidden="true">
+        <div id="time-fill" class="time-fill"></div>
+      </div>
+
+      <!-- The question is displayed on a retro TV screen -->
+      <div id="tv" class="tv">
+        <div class="tv-screen">
+          <h2 id="question-text" class="question-text"></h2>
+        </div>
+      </div>
+
+      <div id="answers" class="answers">
+        <button type="button" class="answer" data-index="0">
+          <span class="letter">A</span><span class="answer-text"></span>
+        </button>
+        <button type="button" class="answer" data-index="1">
+          <span class="letter">B</span><span class="answer-text"></span>
+        </button>
+        <button type="button" class="answer" data-index="2">
+          <span class="letter">C</span><span class="answer-text"></span>
+        </button>
+        <button type="button" class="answer" data-index="3">
+          <span class="letter">D</span><span class="answer-text"></span>
+        </button>
+      </div>
+
+      <div id="feedback" class="feedback" aria-live="polite">
+        <span id="feedback-emoji" class="feedback-emoji" aria-hidden="true"></span>
+        <span id="feedback-text" class="feedback-text"></span>
+      </div>
+    </section>
+
+    <!-- ============ 3. RESULTS SCREEN ============ -->
+    <section id="result-screen" class="screen card" aria-labelledby="result-greeting" hidden>
+      <div id="trophy" class="trophy" aria-hidden="true">🏆</div>
+      <h2 id="result-greeting" class="screen-title"></h2>
+      <p id="final-score" class="final-score"></p>
+      <p id="final-percent" class="final-percent"></p>
+      <p id="result-message" class="result-message"></p>
+      <button id="restart-btn" type="button" class="btn btn-primary">RESTART QUIZ</button>
+    </section>
+
+    <footer class="footer">A fan-made quiz. Not affiliated with the series or its channel.</footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
